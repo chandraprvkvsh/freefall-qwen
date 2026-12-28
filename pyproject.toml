@@ -1,0 +1,27 @@
+[project]
+name = "freefall-qwen"
+version = "0.1.0"
+description = "Safe, repeatable test harness for the Freefall computer-use agent with local Ollama models"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+  "Pillow>=10",
+  # Freefall is pinned to the exact commit this harness was built and verified against.
+  "freefall @ git+https://github.com/walidboulanouar/freefall@38935eb473e61f1976d1522080972f3a8f081107",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ffh = "freefall_harness.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["freefall_harness"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
